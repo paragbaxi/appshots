@@ -404,6 +404,15 @@ async function buildPhoneShadow(
     .toBuffer();
 }
 
+// ─── Font resolution ────────────────────────────────────────
+
+const SYSTEM_FONT_STACK = `system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif`;
+
+function resolveFontFamily(opts: FrameOptions): string {
+  if (opts.fontFamily) return `'${opts.fontFamily}', ${SYSTEM_FONT_STACK}`;
+  return `'Inter', ${SYSTEM_FONT_STACK}`;
+}
+
 // ─── Device-mode text overlay ──────────────────────────────
 
 function buildDeviceTextSvg(
@@ -414,7 +423,7 @@ function buildDeviceTextSvg(
   opts: FrameOptions,
 ): string {
   const cx = Math.round(canvasW / 2);
-  const font = `'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif`;
+  const font = resolveFontFamily(opts);
   const titleFontSize = Math.round(canvasW * opts.titleSize);
   const subtitleFontSize = Math.round(canvasW * opts.subtitleSize);
   const titleSpacing = Math.max(1, Math.round(titleFontSize * 0.08));
@@ -644,7 +653,7 @@ function buildTextSvg(
   opts: FrameOptions,
 ): string {
   const cx = Math.round(canvasW / 2);
-  const font = `system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif`;
+  const font = resolveFontFamily(opts);
 
   let textElements = '';
 

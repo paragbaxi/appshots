@@ -31,6 +31,7 @@ program
   .option('--pattern <name>', 'background pattern (dots, grid, diagonal, waves, diamonds, cross-dots)')
   .option('--pattern-opacity <ratio>', 'pattern opacity (0-1)')
   .option('--text-position <pos>', 'text position: top or bottom', 'bottom')
+  .option('--font-family <family>', 'CSS font-family for text overlays')
   .option('-c, --config <path>', 'config file path')
   .action(frameCommand);
 

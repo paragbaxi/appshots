@@ -49,6 +49,7 @@ export const frameOptionsSchema = z.object({
   pattern: z.string().optional(),
   patternOpacity: z.number().min(0).max(1).default(0.1),
   patternColor: z.string().default('#ffffff'),
+  fontFamily: z.string().optional(),
 });
 
 export type FrameOptions = z.infer<typeof frameOptionsSchema>;

@@ -26,6 +26,7 @@ interface FrameCommandOptions {
   pattern?: string;
   patternOpacity?: string;
   textPosition?: string;
+  fontFamily?: string;
 }
 
 export async function frameCommand(
@@ -64,6 +65,7 @@ export async function frameCommand(
     ...(opts.pattern && { pattern: opts.pattern }),
     ...(opts.patternOpacity && { patternOpacity: parseFloat(opts.patternOpacity) }),
     ...(opts.textPosition && { textPosition: opts.textPosition as 'top' | 'bottom' }),
+    ...(opts.fontFamily && { fontFamily: opts.fontFamily }),
   };
 
   // Get per-screen titles from config
